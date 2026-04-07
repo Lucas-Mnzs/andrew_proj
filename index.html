@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Desafio</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle, #020617, #000);
+      color: #0ff;
+      font-family: Arial, sans-serif;
+    }
+
+    .box {
+      text-align: center;
+      padding: 40px;
+      border: 1px solid #0ff3;
+      border-radius: 15px;
+      box-shadow: 0 0 20px #0ff5;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      text-shadow: 0 0 10px #0ff;
+    }
+
+    button {
+      margin: 10px;
+      padding: 15px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: linear-gradient(45deg, #0ff, #00f);
+      color: black;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h1>⚡ Você aceita participar do desafio?</h1>
+  <button onclick="aceitar()">Sim</button>
+  <button onclick="recusar()">Não</button>
+</div>
+
+<script>
+  function aceitar() {
+    window.location.href = "desafio.html";
+  }
+
+  function recusar() {
+    alert("Você recusou... talvez perdeu R$ 300,00 👀");
+  }
+</script>
+
+</body>
+</html>

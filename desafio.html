@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Desafio Futurista</title>
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(circle, #020617, #000);
+      color: #0ff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      width: 350px;
+      text-align: center;
+      padding: 30px;
+      border: 1px solid #0ff3;
+      border-radius: 15px;
+      box-shadow: 0 0 25px #0ff5;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px #0ff;
+    }
+
+    p {
+      margin-bottom: 20px;
+    }
+
+    input[type="file"] {
+      margin-bottom: 15px;
+      color: #0ff;
+    }
+
+    button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(45deg, #0ff, #00f);
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .status {
+      margin-top: 20px;
+      font-size: 16px;
+    }
+
+    .result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>😏 Desafio Ativo</h2>
+  <p><strong>Você consegue ser otário o bastante para concluir este desafio?</strong></p>
+
+  <p>📌 Procure um amigo e tente ser um otário o suficiente para ganhar o desafio.</p>
+
+  <input type="file" id="fileInput" accept="image/*">
+  <br>
+  <button onclick="enviar()">Enviar Prova</button>
+
+  <div class="status" id="status"></div>
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+  function enviar() {
+    const file = document.getElementById("fileInput").files[0];
+    const status = document.getElementById("status");
+    const result = document.getElementById("result");
+
+    if (!file) {
+      alert("Selecione uma imagem primeiro!");
+      return;
+    }
+
+    status.innerHTML = "📡 Enviando imagem...";
+    
+    setTimeout(() => {
+      status.innerHTML = "🔍 Analisando comportamento...";
+
+      setTimeout(() => {
+        status.innerHTML = "🧠 Validando nível de 'otário'...";
+
+        setTimeout(() => {
+          status.innerHTML = "✅ Desafio concluído!";
+          result.innerHTML = "💰 Parabéns! Você ganhou R$ 300,00!";
+          result.style.color = "#00ff9c";
+        }, 2000);
+
+      }, 2000);
+
+    }, 1500);
+  }
+</script>
+
+</body>
+</html>
