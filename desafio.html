@@ -2,76 +2,119 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Desafio Futurista</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desafio</title>
+
   <style>
     body {
       margin: 0;
-      background: radial-gradient(circle, #020617, #000);
-      color: #0ff;
-      font-family: Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto;
+      background: #f5f6fa;
       display: flex;
       justify-content: center;
       align-items: center;
-      height: 100vh;
+      min-height: 100vh;
     }
 
-    .container {
-      width: 350px;
-      text-align: center;
-      padding: 30px;
-      border: 1px solid #0ff3;
-      border-radius: 15px;
-      box-shadow: 0 0 25px #0ff5;
+    .card {
+      width: 90%;
+      max-width: 400px;
+      background: white;
+      padding: 25px 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
     }
 
     h2 {
-      margin-bottom: 20px;
-      text-shadow: 0 0 10px #0ff;
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #111;
     }
 
     p {
-      margin-bottom: 20px;
-    }
-
-    input[type="file"] {
+      font-size: 14px;
+      color: #555;
       margin-bottom: 15px;
-      color: #0ff;
     }
 
-    button {
-      padding: 12px 20px;
+    .challenge {
+      background: #f1f5f9;
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
       border: none;
-      border-radius: 10px;
-      background: linear-gradient(45deg, #0ff, #00f);
-      cursor: pointer;
+      background: #2563eb;
+      color: white;
       font-size: 16px;
+      cursor: pointer;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
     }
 
     .status {
-      margin-top: 20px;
-      font-size: 16px;
+      margin-top: 15px;
+      font-size: 14px;
+      color: #444;
+    }
+
+    .progress {
+      width: 100%;
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 10px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: #22c55e;
+      transition: width 0.4s ease;
     }
 
     .result {
       margin-top: 20px;
-      font-size: 20px;
+      font-size: 18px;
       font-weight: bold;
+      color: #16a34a;
+      text-align: center;
     }
   </style>
 </head>
 <body>
 
-<div class="container">
-  <h2>😏 Desafio Ativo</h2>
-  <p><strong>Você consegue ser otário o bastante para concluir este desafio?</strong></p>
+<div class="card">
+  <h2>Desafio ativo</h2>
+  <p>Você consegue completar esse desafio?</p>
 
-  <p>📌 Procure um amigo e tente ser um otário o suficiente para ganhar o desafio.</p>
+  <div class="challenge">
+    Procure um amigo e tente ser um otário o suficiente para ganhar o desafio.
+  </div>
 
   <input type="file" id="fileInput" accept="image/*">
-  <br>
-  <button onclick="enviar()">Enviar Prova</button>
+  <button class="btn" onclick="enviar()">Enviar prova</button>
 
   <div class="status" id="status"></div>
+
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
   <div class="result" id="result"></div>
 </div>
 
@@ -79,30 +122,36 @@
   function enviar() {
     const file = document.getElementById("fileInput").files[0];
     const status = document.getElementById("status");
+    const progress = document.getElementById("progressBar");
     const result = document.getElementById("result");
 
     if (!file) {
-      alert("Selecione uma imagem primeiro!");
+      alert("Selecione uma imagem primeiro.");
       return;
     }
 
-    status.innerHTML = "📡 Enviando imagem...";
-    
-    setTimeout(() => {
-      status.innerHTML = "🔍 Analisando comportamento...";
+    let etapas = [
+      "Enviando imagem...",
+      "Analisando conteúdo...",
+      "Processando dados...",
+      "Validando desafio..."
+    ];
 
-      setTimeout(() => {
-        status.innerHTML = "🧠 Validando nível de 'otário'...";
+    let i = 0;
 
-        setTimeout(() => {
-          status.innerHTML = "✅ Desafio concluído!";
-          result.innerHTML = "💰 Parabéns! Você ganhou R$ 300,00!";
-          result.style.color = "#00ff9c";
-        }, 2000);
+    function nextStep() {
+      if (i < etapas.length) {
+        status.innerText = etapas[i];
+        progress.style.width = ((i + 1) / etapas.length) * 100 + "%";
+        i++;
+        setTimeout(nextStep, 1000);
+      } else {
+        status.innerText = "Concluído!";
+        result.innerText = "💰 Parabéns! Você ganhou R$ 300,00!";
+      }
+    }
 
-      }, 2000);
-
-    }, 1500);
+    nextStep();
   }
 </script>
 
